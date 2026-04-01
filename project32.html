@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Pavithra 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffd6e0, #fff0f5);
+    overflow: hidden;
+}
+
+/* Hearts (FIXED CLICK ISSUE) */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* 🔥 FIX */
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 18px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-110vh); opacity: 0;}
+}
+
+/* Layout */
+.container {
+    position: relative;
+    z-index: 1; /* 🔥 ensure above hearts */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.card {
+    background: white;
+    width: 340px;
+    padding: 20px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+img.cat {
+    width: 140px;
+}
+
+/* Buttons */
+button {
+    padding: 10px 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.yes { background:#ff4d6d; color:white; }
+.no { background:#ddd; }
+
+/* Box */
+.box {
+    border: 2px dashed #ff4d6d;
+    padding: 12px;
+    border-radius: 15px;
+    background: #fff5f8;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+<div id="app"></div>
+</div>
+
+<!-- AUDIO -->
+<audio id="song1" src="./song/birthday.mp3" loop></audio>
+<audio id="song2" src="./song/tamil.mp3" loop></audio>
+
+<script>
+const app = document.getElementById("app");
+
+let song1Played = false;
+let heartsBoosted = false;
+
+/* Floating hearts */
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.animationDuration = (3+Math.random()*3)+"s";
+    document.getElementById("hearts").appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+
+/* Boost hearts once */
+function boostHearts(){
+    if(heartsBoosted) return;
+    heartsBoosted = true;
+
+    setInterval(()=>{
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random()*100+"vw";
+        heart.style.animationDuration = (2+Math.random()*2)+"s";
+        document.getElementById("hearts").appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    },100);
+}
+
+/* PAGE 1 */
+function page1(){
+app.innerHTML = `
+<div class="card">
+<img class="cat" src="./cat/cat1.webp">
+<h2>I have something for you 💌<br>don't you wanna see it ?</h2>
+<button class="yes" onclick="page3()">YES</button>
+<button class="no" onclick="page2()">NO</button>
+</div>`;
+}
+
+/* PAGE 2 */
+function page2(){
+app.innerHTML = `
+<div class="card">
+<img class="cat" src="./cat/cat2.webp">
+<h2>why you clicked no 🥺<br>don't you wanna see the surprise waiting for you?</h2>
+<button class="yes" onclick="page1()">Try Again 💖</button>
+</div>`;
+}
+
+/* PAGE 3 */
+function page3(){
+app.innerHTML = `
+<div class="card" id="page3card">
+<img class="cat" src="./cat/cat3.webp">
+
+<div class="box">
+<h2><b><i>HAPPY BIRTHDAY TO YOU PAVITHRA 💖</i></b></h2>
+<div style="font-size:60px;">🎂</div>
+</div>
+
+<p style="color:#ff4d6d;">(tap anywhere 💖)</p>
+
+<button class="yes" onclick="page4()">One more surprise 💝</button>
+</div>`;
+
+document.getElementById("page3card").addEventListener("click", playSong1);
+}
+
+/* Play song 1 */
+function playSong1(){
+    if(!song1Played){
+        document.getElementById("song2").pause();
+        document.getElementById("song1").play();
+        song1Played = true;
+        boostHearts();
+    }
+}
+
+/* PAGE 4 */
+function page4(){
+app.innerHTML = `
+<div class="card">
+
+<div class="box">
+
+<div class="gallery">
+<img src="./image/img1.jpg">
+<img src="./image/img2.jpg">
+<img src="./image/img3.jpg">
+<img src="./image/img4.jpg">
+</div>
+
+<img class="cat" src="./cat/cat4.webp">
+
+<p>😺 see how beautiful and cute you are 💖</p>
+<p><b><i>please accept me 🥺</i></b></p>
+
+<button class="yes" onclick="playSong2()">Message for you 💌</button>
+
+</div>
+</div>`;
+}
+
+/* Play song 2 */
+function playSong2(){
+    document.getElementById("song1").pause();
+    document.getElementById("song2").play();
+    boostHearts();
+}
+
+/* Start */
+page1();
+</script>
+
+</body>
+</html>
